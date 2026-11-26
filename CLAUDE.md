@@ -1,0 +1,87 @@
+# Working notes for `una_cowork`
+
+**Una Cowork** is a fictional team-boards app built entirely from
+[`una`](https://github.com/vlidholt/una) widgets: one of the example apps
+that show the package in a real product. It deploys to
+<https://vlidholt.github.io/una_cowork/> on every push to `main`.
+
+`una`'s own `CLAUDE.md` is the reference for the package — theme
+architecture, motion, glass, overlays, Flutter gotchas, test habits — and
+Una Social (`vlidholt/una_social`) is the sibling app whose setup this one
+copies.
+
+## Depending on una
+
+- `pubspec.yaml` takes `una` from git (`main`); `pubspec.lock` pins the
+  commit. Move it with `flutter pub upgrade una` and commit the lock.
+- A **gitignored** `pubspec_overrides.yaml` points it at a local checkout.
+  With it in place the lock records a path: never commit that lock.
+- Only the public barrel (`package:una/una.dart`); no Material.
+
+## The app
+
+- `main.dart` builds the themes once per (brightness, Liquid Glass) pair:
+  the default style on `ColorScheme.fromSeed(brandSeed, neutral:
+  brandNeutral)`, text in Manrope through a static `GoogleFonts` tear-off.
+  On the web it disables the browser's own context menu (cards and lists
+  have their own).
+- `data.dart` is all the seed content (people, labels, boards, templates,
+  notices); dates are counted from `today`, so the board always reads as
+  this week. `session.dart` holds what changes: boards (`TeamBoard`, named
+  so it does not clash with una's `Board`), lists (`TeamList`), cards
+  (immutable `TaskCard`s replaced on every change), filters, activity and
+  notifications. `context.cowork` reaches it.
+- `navigation.dart`: the `Destination` enum, `openBoardProvider` (the
+  board the desktop shows in place of Home), `ShellScope` (desktop or
+  phone shell) and `openBoard`, which opens a board beside the sidebar on
+  a desktop and as a page on a phone.
+- `shell.dart`: from 1024 wide, a top bar (logo, search pill, Create,
+  inbox, account) over a `SidebarScaffold` whose sidebar lists the pages
+  and every board; narrower, the phone's app bar and floating bottom bar.
+  The desktop body is padded below the top bar (`_UnderTopBar`): the
+  scaffold lays its bars over the body, and the sidebar does not inset
+  itself. ⌘K / Ctrl+K opens search everywhere. `?board=` deep-links.
+- `screens/board_screen.dart`: the board over its photograph, a frosted
+  bar (name, star, visibility, views, filters, members, share, menu) and
+  `BoardColumns`, una's `Board` themed for a photo through an `Expando`
+  cache (never `ThemeData.copyWith` in a build). A move is reported with
+  indices into the *filtered* lists; `_onMove` turns it into "before this
+  card" in the full list. On a phone a strip of list chips calls
+  `BoardController.showColumn`, and tracks the scroll to mark the list in
+  view. Under 920 wide the bar's views become icons.
+- `screens/board_views.dart`: table (`DataTable`; a grouped list on a
+  phone), calendar (a month grid; an agenda on a phone) and dashboard
+  (charts).
+- `widgets/card_detail.dart`: a card, as a solid dialog on a desktop and a
+  sheet on a phone (not glass: it is a page of reading over a busy board).
+
+## Rules the screens follow
+
+- Copy theme text styles, never a bare `TextStyle(fontWeight:)` for a
+  whole text — inside a `TextSpan` of a styled `Text` is fine.
+- **A `Button` lays its label out at its natural width.** A label that may
+  not fit is a `ButtonLabel`; in `Button(expands: true)` the label is
+  already `Expanded`, and its `Text` needs `textAlign: TextAlign.start` to
+  sit at the start.
+- Nothing is a dead end: a control with nowhere to go answers with a toast.
+
+## Tests
+
+- `test/screens_test.dart` builds every destination, every board view, a
+  card, Create board, search and settings at a phone's, a tablet's and a
+  desktop's size, light and dark; an overflow fails it. Tests set text in
+  the test font, which is wider than the real one.
+- `test/interactions_test.dart` covers the session's moves, copies,
+  archive, filters and checklists, and in the app: adding a card, ticking
+  a checklist and commenting, filtering, a template becoming a board, a
+  phone's board page, the inbox and ⌘K.
+- A test that opens something "from the shell" uses a context *below*
+  `ShellScope` (`appContext` is above it, so it reads as a phone).
+- `pumpAndSettle` never returns here; pump fixed frames with `settle`.
+
+## Screenshots
+
+`docs/desktop.png` is headless Chrome at 1200 × 750 on a local build
+(`--virtual-time-budget=60000 "http://localhost:PORT/?board=aurora"`);
+headless Chrome will not go narrower than about 500, so `docs/phone.jpg`
+comes from a 375 × 812 browser window.
