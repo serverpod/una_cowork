@@ -3,9 +3,9 @@
     "short_name": "Una Cowork",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#F6F7F6",
-    "theme_color": "#0E9F6E",
-    "description": "Una Cowork, fictional team boards built with the una Flutter package.",
+    "background_color": "#F4F5F6",
+    "theme_color": "#00855B",
+    "description": "Una Cowork is a fictional team workspace: boards of lists and cards you drag between them, card details with checklists and comments, and table, calendar and dashboard views. It is a demo built entirely with una, a Flutter UI package.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
