@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -51,21 +53,24 @@ class _CoworkShellState extends State<CoworkShell> {
     super.didChangeDependencies();
     if (_precached) return;
     _precached = true;
-    // The portraits and the card covers are on every board: decode them up
-    // front, so a board opens with its pictures rather than filling them in.
+    // The portraits and the card covers are on every board, and a board
+    // opens on its photograph: decode them up front, so a board — the one
+    // switched to, or one given a new background — opens with its pictures
+    // rather than revealing them.
+    void precache(String asset) =>
+        unawaited(RevealImage.precache(context, AssetImage(asset)));
     for (final person in People.all) {
-      precacheImage(AssetImage(person.photo), context);
+      precache(person.photo);
     }
     for (final seed in Seeds.all) {
       for (final list in seed.lists) {
         for (final card in list.cards) {
-          if (card.cover != null) {
-            precacheImage(AssetImage(card.cover!), context);
-          }
+          if (card.cover != null) precache(card.cover!);
         }
       }
-      final photo = seed.background.photo;
-      if (photo != null) precacheImage(AssetImage(photo), context);
+    }
+    for (final background in BoardBackground.photos) {
+      precache(background.photo!);
     }
   }
 

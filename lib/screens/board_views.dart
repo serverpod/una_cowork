@@ -107,7 +107,7 @@ class _BoardTableState extends State<BoardTable> {
                   if (row.$2.cover != null) ...[
                     ClipRRect(
                       borderRadius: theme.radii.sm,
-                      child: Image.asset(
+                      child: RevealImage.asset(
                         row.$2.cover!,
                         width: 40,
                         height: 30,

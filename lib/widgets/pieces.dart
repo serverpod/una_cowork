@@ -312,11 +312,25 @@ class BoardBackdrop extends StatelessWidget {
                 colors: background.colors,
               )
             : null,
-        image: photo == null
-            ? null
-            : DecorationImage(image: AssetImage(photo), fit: BoxFit.cover),
       ),
-      child: child,
+      child: photo == null
+          ? child
+          // The photograph between the swatch and the content, as a
+          // decoration image would be; the swatch shows while it loads.
+          : Stack(
+              fit: StackFit.passthrough,
+              children: [
+                Positioned.fill(
+                  child: RevealImage.asset(
+                    photo,
+                    fit: BoxFit.cover,
+                    excludeFromSemantics: true,
+                    placeholder: const SizedBox.expand(),
+                  ),
+                ),
+                child ?? const SizedBox.shrink(),
+              ],
+            ),
     );
   }
 }

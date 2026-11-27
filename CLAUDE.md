@@ -64,6 +64,11 @@ copies.
   already `Expanded`, and its `Text` needs `textAlign: TextAlign.start` to
   sit at the start.
 - Nothing is a dead end: a control with nowhere to go answers with a toast.
+- **Photographs are `RevealImage`s**: covers, attachments and the board's
+  photograph (`BoardBackdrop` puts it in a `Stack` over its swatch, which
+  shows while it loads). The shell precaches the portraits, every card
+  cover and every background photo when it first builds, so a board that
+  is switched to or given a new background opens with its picture.
 
 ## Tests
 

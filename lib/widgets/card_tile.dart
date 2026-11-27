@@ -50,11 +50,10 @@ class CardTile extends StatelessWidget {
                   ),
                   child: AspectRatio(
                     aspectRatio: 2.1,
-                    child: Image.asset(
+                    child: RevealImage.asset(
                       card.cover!,
                       fit: BoxFit.cover,
                       excludeFromSemantics: true,
-                      gaplessPlayback: true,
                     ),
                   ),
                 ),

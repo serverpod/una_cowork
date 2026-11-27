@@ -192,7 +192,7 @@ class _Cover extends StatelessWidget {
         borderRadius: phone ? theme.radii.lg : radius,
         child: SizedBox(
           height: phone ? 150 : 180,
-          child: Image.asset(
+          child: RevealImage.asset(
             card.cover!,
             fit: BoxFit.cover,
             excludeFromSemantics: true,
@@ -696,7 +696,7 @@ class _Attachments extends StatelessWidget {
                           width: 64,
                           height: 44,
                           child: a.image != null
-                              ? Image.asset(a.image!, fit: BoxFit.cover)
+                              ? RevealImage.asset(a.image!, fit: BoxFit.cover)
                               : ColoredBox(
                                   color: _kind(a.kind).$2.withValues(
                                     alpha: .14,
@@ -1269,7 +1269,7 @@ class _CoverMenuState extends State<_CoverMenu> {
                       borderRadius: theme.radii.md,
                       child: ClipRRect(
                         borderRadius: theme.radii.md,
-                        child: Image.asset(cover, fit: BoxFit.cover),
+                        child: RevealImage.asset(cover, fit: BoxFit.cover),
                       ),
                     ),
                   ),
