@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -6,6 +7,7 @@ import 'package:una_cowork/data.dart';
 import 'package:una_cowork/navigation.dart';
 import 'package:una_cowork/session.dart';
 import 'package:una_cowork/widgets/card_detail.dart';
+import 'package:una_cowork/widgets/card_tile.dart';
 import 'package:una_cowork/widgets/create_board.dart';
 
 import 'support.dart';
@@ -90,6 +92,94 @@ void main() {
     final ids = session.list('aurora', 'aurora-backlog').cardIds;
     expect(session.card(ids.last).title, 'Launch party');
     expect(find.text('Launch party'), findsOneWidget);
+  });
+
+  group('a card on a board', () {
+    const cardId = 'c-widgets';
+    const items = ['Open card', 'Move to', 'Labels', 'Join', 'Copy', 'Archive'];
+
+    Finder lifted() => find.byWidgetPredicate(
+      (w) => w is CardTile && w.dragging,
+      skipOffstage: false,
+    );
+
+    Finder menuButton(WidgetTester tester) => find.bySemanticsLabel(
+      'More actions for ${sessionOf(tester).card(cardId).title}',
+    );
+
+    /// Holds a finger at [at] past the board's long press, reports whether
+    /// the card was lifted and lets go.
+    Future<bool> hold(WidgetTester tester, Offset at) async {
+      final finger = await tester.startGesture(at);
+      for (var i = 0; i < 14; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      final wasLifted = lifted().evaluate().isNotEmpty;
+      await finger.up();
+      await settle(tester, frames: 20);
+      return wasLifted;
+    }
+
+    for (final (name, size) in [
+      ('desktop', desktopSize),
+      ('phone', phoneSize),
+    ]) {
+      testWidgets('opens its menu from the … button ($name)', (tester) async {
+        await pumpApp(tester, size: size);
+        await openBoard(tester, 'aurora');
+        expect(find.text('Open card'), findsNothing);
+        await tester.tap(menuButton(tester));
+        await settle(tester);
+        for (final item in items) {
+          expect(find.text(item), findsOneWidget, reason: item);
+        }
+        expect(lifted(), findsNothing);
+
+        final list = sessionOf(tester).list('aurora', 'aurora-backlog');
+        final before = list.cardIds.length;
+        await tester.tap(find.text('Copy'));
+        await settle(tester);
+        expect(
+          sessionOf(tester).list('aurora', 'aurora-backlog').cardIds.length,
+          before + 1,
+        );
+      });
+    }
+
+    testWidgets('only lifts when a finger holds it', (tester) async {
+      await pumpApp(tester, size: phoneSize);
+      await openBoard(tester, 'aurora');
+      final title = sessionOf(tester).card(cardId).title;
+      expect(await hold(tester, tester.getCenter(find.text(title))), isTrue);
+      expect(find.text('Open card'), findsNothing);
+    });
+
+    testWidgets('a finger held on the … button opens the menu', (
+      tester,
+    ) async {
+      await pumpApp(tester, size: phoneSize);
+      await openBoard(tester, 'aurora');
+      final button = menuButton(tester);
+      final box = tester.getSize(button);
+      expect(box.width, greaterThanOrEqualTo(44));
+      expect(box.height, greaterThanOrEqualTo(44));
+      expect(await hold(tester, tester.getCenter(button)), isFalse);
+      expect(find.text('Open card'), findsOneWidget);
+    });
+
+    testWidgets('a right click opens its menu on a desktop', (tester) async {
+      await pumpApp(tester);
+      await openBoard(tester, 'aurora');
+      final title = sessionOf(tester).card(cardId).title;
+      await tester.tap(
+        find.text(title),
+        kind: PointerDeviceKind.mouse,
+        buttons: kSecondaryMouseButton,
+      );
+      await settle(tester);
+      expect(find.text('Open card'), findsOneWidget);
+      expect(lifted(), findsNothing);
+    });
   });
 
   testWidgets('a card ticks its checklist and takes a comment', (

@@ -64,6 +64,12 @@ copies.
   already `Expanded`, and its `Text` needs `textAlign: TextAlign.start` to
   sit at the start.
 - Nothing is a dead end: a control with nowhere to go answers with a toast.
+- **A finger held on a board card lifts it, and does nothing else.** The
+  card's quick menu is its "…" button (laid over the card, outside its
+  `Card`, whose `semanticLabel` would swallow it) and, with a mouse, a
+  right click. `ContextMenuRegion` opens on `tapDown` on Android and iOS by
+  default, which fires 100 ms into a held finger, so the card's region is
+  mouse-only with `tapEnabled: false`.
 - **Photographs are `RevealImage`s**: covers, attachments and the board's
   photograph (`BoardBackdrop` puts it in a `Stack` over its swatch, which
   shows while it loads). The shell precaches the portraits, every card
