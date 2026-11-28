@@ -136,9 +136,10 @@ class CoworkMarkPainter extends CustomPainter {
       )
       ..restore();
 
-    // Three columns of a board on a 24-unit grid: the first holds two
-    // cards, the second one tall card, the third a card just landing,
-    // lifted and turned a little.
+    // Three columns of a board on a 24-unit grid, all upright and centred:
+    // the first holds two cards, the second one tall card, the third a
+    // shorter one. Every edge is on a multiple of .75, a whole pixel in the
+    // 32-pixel favicon, so the smallest icon stays crisp.
     final art = side * (1 - inset * 2);
     final unit = art / 24;
     canvas
@@ -151,26 +152,21 @@ class CoworkMarkPainter extends CustomPainter {
     const r = Radius.circular(1.6);
     canvas
       ..drawRRect(
-        RRect.fromRectAndRadius(const Rect.fromLTWH(4.6, 5.2, 4.4, 6.4), r),
+        RRect.fromRectAndRadius(const Rect.fromLTWH(3.75, 5.25, 4.5, 6.75), r),
         solid,
       )
       ..drawRRect(
-        RRect.fromRectAndRadius(const Rect.fromLTWH(4.6, 12.8, 4.4, 4.2), r),
+        RRect.fromRectAndRadius(const Rect.fromLTWH(3.75, 13.5, 4.5, 4.5), r),
         soft,
       )
       ..drawRRect(
-        RRect.fromRectAndRadius(const Rect.fromLTWH(10.8, 5.2, 4.4, 13.6), r),
+        RRect.fromRectAndRadius(const Rect.fromLTWH(9.75, 5.25, 4.5, 13.5), r),
         solid,
-      );
-    canvas
-      ..save()
-      ..translate(19.2, 9.6)
-      ..rotate(.16)
+      )
       ..drawRRect(
-        RRect.fromRectAndRadius(const Rect.fromLTWH(-2.2, -4.4, 4.4, 8.8), r),
+        RRect.fromRectAndRadius(const Rect.fromLTWH(15.75, 5.25, 4.5, 9), r),
         soft,
       )
-      ..restore()
       ..restore();
   }
 
