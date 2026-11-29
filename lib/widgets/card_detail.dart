@@ -27,7 +27,6 @@ Future<void> openCard(BuildContext context, String boardId, String cardId) {
   return showDialog<void>(
     context: context,
     builder: (context) => Dialog(
-      showCloseButton: true,
       semanticLabel: 'Card',
       // A card is a page of reading and editing: on a solid surface, not
       // on glass over a busy board.
