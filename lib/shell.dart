@@ -168,88 +168,101 @@ class _Shell extends StatelessWidget {
               destination: destination,
               openBoard: wide ? openBoard : null,
             );
-            return NavigationScaffold(
-              layout: wide ? NavigationLayout.auto : NavigationLayout.bottomBar,
-              selectedIndex: destination.index,
-              onDestinationSelected: (index) =>
-                  context.goTo(Destination.values[index]),
-              destinations: [
-                const NavigationDestination(
-                  icon: PhosphorIcon(PhosphorIconsRegular.squaresFour),
-                  selectedIcon: PhosphorIcon(PhosphorIconsFill.squaresFour),
-                  label: 'Boards',
-                  showInTopBar: false,
-                ),
-                const NavigationDestination(
-                  icon: PhosphorIcon(PhosphorIconsRegular.layout),
-                  selectedIcon: PhosphorIcon(PhosphorIconsFill.layout),
-                  label: 'Templates',
-                  showInTopBar: false,
-                ),
-                NavigationDestination(
-                  icon: const PhosphorIcon(PhosphorIconsRegular.tray),
-                  selectedIcon: const PhosphorIcon(PhosphorIconsFill.tray),
-                  label: 'Inbox',
-                  badgeCount: session.unread,
-                  showInTopBar: false,
-                ),
-                const NavigationDestination(
-                  icon: PhosphorIcon(PhosphorIconsRegular.users),
-                  selectedIcon: PhosphorIcon(PhosphorIconsFill.users),
-                  label: 'Members',
-                  showInTopBar: false,
-                ),
-                NavigationDestination(
-                  icon: PersonAvatar(People.me, size: portrait),
-                  selectedIcon: _RingedPortrait(size: portrait),
-                  label: 'You',
-                  showInTopBar: false,
-                ),
-              ],
-              leading: CoworkLogo(
-                onPressed: () => context.goTo(Destination.home),
-              ),
-              title: const _SearchPill(),
-              actions: [
-                Button(
-                  size: ButtonSize.sm,
-                  leading: const PhosphorIcon(PhosphorIconsBold.plus),
-                  onPressed: () => showCreateBoard(context),
-                  child: const Text('Create'),
-                ),
-                IndicatorBadge(
-                  count: session.unread,
-                  semanticLabel: '${session.unread} unread',
-                  child: IconButton(
-                    icon: PhosphorIcon(
-                      destination == Destination.inbox
-                          ? PhosphorIconsFill.tray
-                          : PhosphorIconsRegular.tray,
-                    ),
-                    semanticLabel: 'Inbox',
-                    onPressed: () => context.goTo(Destination.inbox),
+            // On a desktop the top bar spans the window, as the sidebar
+            // under it does, rather than the page's width; the page itself
+            // keeps the ambient theme, so its own bars line up with its
+            // content. The Theme is there at every width, so crossing the
+            // breakpoint keeps the scaffold's state.
+            return Theme(
+              data: wide ? _fullWidthBarTheme(theme) : theme,
+              child: NavigationScaffold(
+                layout: wide
+                    ? NavigationLayout.auto
+                    : NavigationLayout.bottomBar,
+                selectedIndex: destination.index,
+                onDestinationSelected: (index) =>
+                    context.goTo(Destination.values[index]),
+                destinations: [
+                  const NavigationDestination(
+                    icon: PhosphorIcon(PhosphorIconsRegular.squaresFour),
+                    selectedIcon: PhosphorIcon(PhosphorIconsFill.squaresFour),
+                    label: 'Boards',
+                    showInTopBar: false,
                   ),
+                  const NavigationDestination(
+                    icon: PhosphorIcon(PhosphorIconsRegular.layout),
+                    selectedIcon: PhosphorIcon(PhosphorIconsFill.layout),
+                    label: 'Templates',
+                    showInTopBar: false,
+                  ),
+                  NavigationDestination(
+                    icon: const PhosphorIcon(PhosphorIconsRegular.tray),
+                    selectedIcon: const PhosphorIcon(PhosphorIconsFill.tray),
+                    label: 'Inbox',
+                    badgeCount: session.unread,
+                    showInTopBar: false,
+                  ),
+                  const NavigationDestination(
+                    icon: PhosphorIcon(PhosphorIconsRegular.users),
+                    selectedIcon: PhosphorIcon(PhosphorIconsFill.users),
+                    label: 'Members',
+                    showInTopBar: false,
+                  ),
+                  NavigationDestination(
+                    icon: PersonAvatar(People.me, size: portrait),
+                    selectedIcon: _RingedPortrait(size: portrait),
+                    label: 'You',
+                    showInTopBar: false,
+                  ),
+                ],
+                leading: CoworkLogo(
+                  onPressed: () => context.goTo(Destination.home),
                 ),
-                const _AccountMenu(),
-              ],
-              mobileAppBar: _MobileAppBar(destination: destination),
-              body: wide
-                  // The sidebar and a board's own bar start below the
-                  // top bar rather than under it.
-                  ? SafeArea(
-                      bottom: false,
-                      left: false,
-                      right: false,
-                      child: SidebarScaffold(
-                        sidebar: workspaceSidebar(
-                          context,
-                          destination: destination,
-                          openBoard: openBoard,
-                        ),
-                        body: screens,
+                title: const _SearchPill(),
+                actions: [
+                  Button(
+                    size: ButtonSize.sm,
+                    leading: const PhosphorIcon(PhosphorIconsBold.plus),
+                    onPressed: () => showCreateBoard(context),
+                    child: const Text('Create'),
+                  ),
+                  IndicatorBadge(
+                    count: session.unread,
+                    semanticLabel: '${session.unread} unread',
+                    child: IconButton(
+                      icon: PhosphorIcon(
+                        destination == Destination.inbox
+                            ? PhosphorIconsFill.tray
+                            : PhosphorIconsRegular.tray,
                       ),
-                    )
-                  : screens,
+                      semanticLabel: 'Inbox',
+                      onPressed: () => context.goTo(Destination.inbox),
+                    ),
+                  ),
+                  const _AccountMenu(),
+                ],
+                mobileAppBar: _MobileAppBar(destination: destination),
+                body: wide
+                    // The sidebar and a board's own bar start below the
+                    // top bar rather than under it.
+                    ? Theme(
+                        data: theme,
+                        child: SafeArea(
+                          bottom: false,
+                          left: false,
+                          right: false,
+                          child: SidebarScaffold(
+                            sidebar: workspaceSidebar(
+                              context,
+                              destination: destination,
+                              openBoard: openBoard,
+                            ),
+                            body: screens,
+                          ),
+                        ),
+                      )
+                    : screens,
+              ),
             );
           },
         );
@@ -257,6 +270,16 @@ class _Shell extends StatelessWidget {
     );
   }
 }
+
+final _fullWidthBarThemes = Expando<ThemeData>();
+
+/// [theme] with app bars as wide as the window: the desktop shell's top
+/// bar. Kept per theme, since `ThemeData.copyWith` runs the theme factory
+/// again.
+ThemeData _fullWidthBarTheme(ThemeData theme) =>
+    _fullWidthBarThemes[theme] ??= theme.copyWith(
+      appBarTheme: theme.appBarTheme.copyWith(maxWidth: double.infinity),
+    );
 
 class _RingedPortrait extends StatelessWidget {
   const _RingedPortrait({required this.size});

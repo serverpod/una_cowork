@@ -3,7 +3,7 @@
 **Una Cowork** is a fictional team-boards app built entirely from
 [`una`](https://github.com/serverpod/una) widgets: one of the example apps
 that show the package in a real product. It deploys to
-<https://docs.serverpod.dev/una_cowork/> on every push to `main`.
+<https://cowork.unakit.dev/> on every push to `main`.
 
 `una`'s own `CLAUDE.md` is the reference for the package — theme
 architecture, motion, glass, overlays, Flutter gotchas, test habits. Una
