@@ -3,9 +3,9 @@
 Fictional team boards — workspaces, boards of lists and cards dragged
 between them, card details with checklists and comments, and table,
 calendar and dashboard views — built entirely from the widgets of
-[una](https://github.com/vlidholt/una), a Flutter UI package.
+[una](https://github.com/serverpod/una), a Flutter UI package.
 
-**Try it:** <https://vlidholt.github.io/una_cowork/>
+**Try it:** <https://docs.serverpod.dev/una_cowork/>
 
 <p>
   <img src="docs/desktop.png" alt="Una Cowork on a desktop: a board of lists over a mountain lake, beside the workspace sidebar" width="72%">

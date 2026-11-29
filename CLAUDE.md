@@ -1,13 +1,13 @@
 # Working notes for `una_cowork`
 
 **Una Cowork** is a fictional team-boards app built entirely from
-[`una`](https://github.com/vlidholt/una) widgets: one of the example apps
+[`una`](https://github.com/serverpod/una) widgets: one of the example apps
 that show the package in a real product. It deploys to
-<https://vlidholt.github.io/una_cowork/> on every push to `main`.
+<https://docs.serverpod.dev/una_cowork/> on every push to `main`.
 
 `una`'s own `CLAUDE.md` is the reference for the package — theme
 architecture, motion, glass, overlays, Flutter gotchas, test habits — and
-Una Social (`vlidholt/una_social`) is the sibling app whose setup this one
+Una Social (`serverpod/una_social`) is the sibling app whose setup this one
 copies.
 
 ## Depending on una

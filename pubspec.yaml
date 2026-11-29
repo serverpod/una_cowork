@@ -17,7 +17,7 @@ dependencies:
   # README.
   una:
     git:
-      url: https://github.com/vlidholt/una.git
+      url: https://github.com/serverpod/una.git
       ref: main
   flutter_solidart: ^2.1.0
   google_fonts: ^8.2.1

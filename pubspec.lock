@@ -506,8 +506,8 @@ packages:
     description:
       path: "."
       ref: main
-      resolved-ref: f379ea8ece88136060e642ffa05f4a902500d23a
-      url: "https://github.com/vlidholt/una.git"
+      resolved-ref: a4ea47c37ff1d3fc5ebf5d0be3425625d53a1c40
+      url: "https://github.com/serverpod/una.git"
     source: git
     version: "0.1.0"
   vector_math:
