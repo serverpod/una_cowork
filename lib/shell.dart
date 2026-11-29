@@ -220,7 +220,7 @@ class _Shell extends StatelessWidget {
                 IndicatorBadge(
                   count: session.unread,
                   semanticLabel: '${session.unread} unread',
-                  child: IconButton.ghost(
+                  child: IconButton(
                     icon: PhosphorIcon(
                       destination == Destination.inbox
                           ? PhosphorIconsFill.tray
@@ -234,14 +234,19 @@ class _Shell extends StatelessWidget {
               ],
               mobileAppBar: _MobileAppBar(destination: destination),
               body: wide
-                  ? _UnderTopBar(
+                  // The sidebar and a board's own bar start below the
+                  // top bar rather than under it.
+                  ? SafeArea(
+                      bottom: false,
+                      left: false,
+                      right: false,
                       child: SidebarScaffold(
                         sidebar: workspaceSidebar(
                           context,
                           destination: destination,
                           openBoard: openBoard,
                         ),
-                        child: screens,
+                        body: screens,
                       ),
                     )
                   : screens,
@@ -249,26 +254,6 @@ class _Shell extends StatelessWidget {
           },
         );
       },
-    );
-  }
-}
-
-/// The desktop's page below its top bar. The scaffold lays its bars over
-/// the body; the sidebar and a board's own bar start under it instead.
-class _UnderTopBar extends StatelessWidget {
-  const _UnderTopBar({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.only(top: MediaQuery.paddingOf(context).top),
-      child: MediaQuery.removePadding(
-        context: context,
-        removeTop: true,
-        child: child,
-      ),
     );
   }
 }

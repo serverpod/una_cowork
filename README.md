@@ -17,8 +17,9 @@ product. Everything adapts: a desktop gets a top bar with search (⌘K), a
 collapsible workspace sidebar listing every board, and the board beside
 it; a phone gets a floating bottom bar, one list at a time that swipes
 sideways, and cards that open in a sheet. On an iPhone, iPad or Mac the
-bars and menus are Liquid Glass; Settings turns it off to show what every
-other platform gets, and switches to dark mode.
+bars and menus are Liquid Glass; Settings (in the menu under your
+portrait on a desktop, the **You** tab on a phone) turns it off to show
+what every other platform gets, and switches to dark mode.
 
 ## What is in it
 
@@ -68,12 +69,13 @@ dependency_overrides:
     path: ../una
 ```
 
-## Tests
+The tests build every destination, every view of a board, a card and the
+dialogs at a phone's, a tablet's and a desktop's size, light and dark, and
+exercise the main interactions. `flutter analyze`, `flutter test` and
+`dart format --output=none --set-exit-if-changed lib test` are what CI
+runs.
 
-```bash
-flutter test
-```
+## Licence
 
-Every destination, every view of a board, a card and the dialogs are
-built at a phone's, a tablet's and a desktop's size, light and dark, and
-the main interactions are exercised.
+MIT; see [LICENSE](LICENSE). The photographs are under the Unsplash
+License; see [assets/images/README.md](assets/images/README.md).

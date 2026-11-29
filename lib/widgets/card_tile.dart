@@ -107,10 +107,9 @@ class CardTile extends StatelessWidget {
           ],
         );
         if (dragging) return stacked;
-        // A right click still opens the menu where the pointer is. Only a
-        // mouse: a finger's press and hold belongs to the board, and the
-        // region would open the menu on touch the moment a finger came
-        // down, while the board was lifting the card.
+        // A right click opens the menu where the pointer is. Only a mouse:
+        // a finger's tap opens the card, and its press and hold belongs to
+        // the board.
         return ContextMenuRegion(
           supportedDevices: const {PointerDeviceKind.mouse},
           longPressEnabled: false,
@@ -352,7 +351,7 @@ List<Widget> cardMenuItems(
       items: [
         for (final label in Labels.all)
           MenuCheckboxItem(
-            checked: card.labels.contains(label.id),
+            value: card.labels.contains(label.id),
             onChanged: (_) => session.toggleLabel(cardId, label.id),
             closeOnTap: false,
             trailing: Container(

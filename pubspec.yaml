@@ -12,9 +12,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  # una is not on pub.dev. CI and the Pages build take it from main;
-  # for local work against a checkout, see pubspec_overrides.yaml in the
-  # README.
+  # una is not on pub.dev yet. CI and the Pages build take it from main; for
+  # local work against a checkout, see "Running it" in the README.
   una:
     git:
       url: https://github.com/serverpod/una.git

@@ -444,7 +444,7 @@ class MembersMenu extends StatelessWidget {
         const MenuLabel(child: Text('Board members')),
         for (final id in people)
           MenuCheckboxItem(
-            checked: card.members.contains(id),
+            value: card.members.contains(id),
             onChanged: (_) => session.toggleMember(card.id, id),
             closeOnTap: false,
             leading: PersonAvatar(People.byId(id), size: 22),
@@ -481,7 +481,7 @@ class LabelsMenu extends StatelessWidget {
         const MenuLabel(child: Text('Labels')),
         for (final label in Labels.all)
           MenuCheckboxItem(
-            checked: card.labels.contains(label.id),
+            value: card.labels.contains(label.id),
             onChanged: (_) => session.toggleLabel(card.id, label.id),
             closeOnTap: false,
             trailing: Container(
@@ -907,7 +907,10 @@ class _Activity extends StatelessWidget {
                       children: [
                         TextSpan(
                           text: a.actor.name,
-                          style: const TextStyle(fontWeight: FontWeight.w700),
+                          style: theme.textTheme.small.copyWith(
+                            color: scheme.foreground,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                         TextSpan(text: ' ${a.text}  '),
                         TextSpan(
@@ -1000,11 +1003,14 @@ class _CommentEntry extends StatelessWidget {
                   children: [
                     TextSpan(
                       text: comment.author.name,
-                      style: const TextStyle(fontWeight: FontWeight.w700),
+                      style: theme.textTheme.small.copyWith(
+                        color: scheme.foreground,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                     TextSpan(
                       text: '  ${ago(comment.at)}',
-                      style: TextStyle(
+                      style: theme.textTheme.small.copyWith(
                         color: scheme.mutedForeground,
                         fontWeight: FontWeight.w400,
                       ),

@@ -466,9 +466,11 @@ class StarButton extends StatelessWidget {
   Widget build(BuildContext context) {
     const gold = Color(0xFFFBBF24);
     final scheme = Theme.of(context).colorScheme;
+    final motion = Motion.of(context);
     return AnimatedOpacity(
       opacity: visible ? 1 : 0,
-      duration: const Duration(milliseconds: 150),
+      duration: motion.fast,
+      curve: motion.standard,
       child: IconButton.ghost(
         size: ButtonSize.sm,
         style: ButtonTheme(
@@ -607,25 +609,6 @@ void showCoworkToast(
               },
               child: Text(actionLabel),
             ),
-    ),
-  );
-}
-
-/// A button's label that gives way with an ellipsis when the button is
-/// narrower than its text: a [Button] lays its child out at its natural
-/// width.
-class ButtonLabel extends StatelessWidget {
-  const ButtonLabel(this.text, {super.key});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Flexible(
-    child: Text(
-      text,
-      maxLines: 1,
-      softWrap: false,
-      overflow: TextOverflow.ellipsis,
     ),
   );
 }

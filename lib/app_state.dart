@@ -40,6 +40,6 @@ void toggleThemeMode(BuildContext context) {
       );
 }
 
-/// Whether a card on a board shows its cover photo. A board setting in
-/// Trello; here one switch for every board, in Settings.
+/// Whether a card on a board shows its cover photo: one switch for every
+/// board, in Settings.
 final showCoversProvider = Provider((_) => Signal(true));

@@ -6,9 +6,9 @@ that show the package in a real product. It deploys to
 <https://docs.serverpod.dev/una_cowork/> on every push to `main`.
 
 `una`'s own `CLAUDE.md` is the reference for the package — theme
-architecture, motion, glass, overlays, Flutter gotchas, test habits — and
-Una Social (`serverpod/una_social`) is the sibling app whose setup this one
-copies.
+architecture, motion, glass, overlays, Flutter gotchas, test habits. Una
+Social, Una Banking, Una Dating and Una Scaffolding are sibling apps set up
+the same way.
 
 ## Depending on una
 
@@ -38,9 +38,10 @@ copies.
 - `shell.dart`: from 1024 wide, a top bar (logo, search pill, Create,
   inbox, account) over a `SidebarScaffold` whose sidebar lists the pages
   and every board; narrower, the phone's app bar and floating bottom bar.
-  The desktop body is padded below the top bar (`_UnderTopBar`): the
-  scaffold lays its bars over the body, and the sidebar does not inset
-  itself. ⌘K / Ctrl+K opens search everywhere. `?board=` deep-links.
+  The scaffold lays its bars over the body; on a desktop a top-only
+  `SafeArea` starts the sidebar and a board (its photograph and its bar)
+  below the top bar instead. ⌘K / Ctrl+K opens search everywhere.
+  `?board=` deep-links.
 - `screens/board_screen.dart`: the board over its photograph, a frosted
   bar (name, star, visibility, views, filters, members, share, menu) and
   `BoardColumns`, una's `Board` themed for a photo through an `Expando`
@@ -57,19 +58,22 @@ copies.
 
 ## Rules the screens follow
 
-- Copy theme text styles, never a bare `TextStyle(fontWeight:)` for a
-  whole text — inside a `TextSpan` of a styled `Text` is fine.
-- **A `Button` lays its label out at its natural width.** A label that may
-  not fit is a `ButtonLabel`; in `Button(expands: true)` the label is
-  already `Expanded`, and its `Text` needs `textAlign: TextAlign.start` to
-  sit at the start.
+- Copy theme text styles, never a bare `TextStyle(fontWeight:)`, for a
+  span too: Manrope is loaded one family per weight, and only a copied
+  theme style draws the face for its weight. Inside a `ListTile` slot,
+  copy `DefaultTextStyle.of(context).style` from a `Builder`.
+- A `Button` centres its label: in `Button(expands: true)` the label takes
+  the rest of the row, and its `Text` needs `textAlign: TextAlign.start`
+  to sit at the start.
 - Nothing is a dead end: a control with nowhere to go answers with a toast.
 - **A finger held on a board card lifts it, and does nothing else.** The
   card's quick menu is its "…" button (laid over the card, outside its
   `Card`, whose `semanticLabel` would swallow it) and, with a mouse, a
-  right click. `ContextMenuRegion` opens on `tapDown` on Android and iOS by
-  default, which fires 100 ms into a held finger, so the card's region is
-  mouse-only with `tapEnabled: false`.
+  right click. `ContextMenuRegion` opens on a tap on Android and iOS by
+  default (on its `tapDown`, 100 ms into a held finger), except inside a
+  board item that a finger can lift; the card's region is mouse-only
+  (`supportedDevices`, `tapEnabled: false`) so that holds when the board
+  cannot lift it too.
 - **Photographs are `RevealImage`s**: covers, attachments and the board's
   photograph (`BoardBackdrop` puts it in a `Stack` over its swatch, which
   shows while it loads). The shell precaches the portraits, every card
@@ -78,6 +82,8 @@ copies.
 
 ## Tests
 
+- `test/support.dart`: the window sizes, `pumpApp`, `settle` and the
+  test-font setup the other files share.
 - `test/screens_test.dart` builds every destination, every board view, a
   card, Create board, search and settings at a phone's, a tablet's and a
   desktop's size, light and dark; an overflow fails it. Tests set text in
@@ -85,14 +91,26 @@ copies.
 - `test/interactions_test.dart` covers the session's moves, copies,
   archive, filters and checklists, and in the app: adding a card, ticking
   a checklist and commenting, filtering, a template becoming a board, a
-  phone's board page, the inbox and ⌘K.
+  phone's board page, the inbox, starring a board and ⌘K; and for a card on a board, that
+  only a held finger lifts it and that its menu opens from the "…" button
+  (also under a held finger) and from a right click.
+- `test/app_icons_test.dart` paints the logo mark;
+  `UPDATE_APP_ICONS=1` writes the web icons from it.
 - A test that opens something "from the shell" uses a context *below*
   `ShellScope` (`appContext` is above it, so it reads as a phone).
 - `pumpAndSettle` never returns here; pump fixed frames with `settle`.
 
 ## Screenshots
 
-`docs/desktop.png` is headless Chrome at 1200 × 750 on a local build
-(`--virtual-time-budget=60000 "http://localhost:PORT/?board=aurora"`);
-headless Chrome will not go narrower than about 500, so `docs/phone.jpg`
+`docs/desktop.png` is headless Chrome on a local build
+(`flutter build web`, then `python3 -m http.server PORT --directory
+build/web`):
+
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless \
+  --hide-scrollbars --window-size=1200,750 --virtual-time-budget=60000 \
+  --screenshot=docs/desktop.png "http://localhost:PORT/?board=aurora"
+```
+
+Headless Chrome will not go narrower than about 500, so `docs/phone.jpg`
 comes from a 375 × 812 browser window.

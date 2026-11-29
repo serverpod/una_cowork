@@ -173,23 +173,28 @@ class _NoticeRow extends StatelessWidget {
           ],
         ),
       ),
-      title: Text.rich(
-        TextSpan(
-          children: [
-            if (!self)
+      // Built inside the tile, so the name copies the tile's title style.
+      title: Builder(
+        builder: (context) => Text.rich(
+          TextSpan(
+            children: [
+              if (!self)
+                TextSpan(
+                  text: '${notice.actor.name} ',
+                  style: DefaultTextStyle.of(
+                    context,
+                  ).style.copyWith(fontWeight: FontWeight.w700),
+                ),
               TextSpan(
-                text: '${notice.actor.name} ',
-                style: const TextStyle(fontWeight: FontWeight.w700),
+                text: self && card != null
+                    ? '"${card.title}" ${notice.text}'
+                    : notice.text,
               ),
-            TextSpan(
-              text: self && card != null
-                  ? '"${card.title}" ${notice.text}'
-                  : notice.text,
-            ),
-          ],
+            ],
+          ),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
         ),
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
       ),
       subtitle: Row(
         children: [

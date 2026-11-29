@@ -301,10 +301,6 @@ class CoworkSession extends ChangeNotifier {
 
   TaskCard? maybeCard(String id) => _archived.contains(id) ? null : _cards[id];
 
-  List<TaskCard> cardsIn(String boardId, String listId) => [
-    for (final id in list(boardId, listId).cardIds) _cards[id]!,
-  ];
-
   /// Every card on a board, list by list.
   List<(TeamList, TaskCard)> cardsOn(String boardId) => [
     for (final list in board(boardId).lists)
