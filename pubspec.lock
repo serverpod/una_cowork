@@ -506,7 +506,7 @@ packages:
     description:
       path: "."
       ref: main
-      resolved-ref: "801f1993694e39edd331a4cb0809dcfec47f784b"
+      resolved-ref: "861d19ca4e39eac85e9d06c7d23199ae3ce2e7e8"
       url: "https://github.com/vlidholt/una.git"
     source: git
     version: "0.1.0"
