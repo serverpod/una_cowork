@@ -303,12 +303,12 @@ class _About extends StatelessWidget {
           ),
           title: const Text('About Una Cowork'),
           subtitle: const Text(
-            'A demo of the una Flutter package. Everyone in it is made up.',
+            'A demo of the Una kit Flutter package. Everyone in it is made up.',
           ),
           onTap: () => showCoworkToast(
             context,
             'Una Cowork 1.0',
-            description: 'Built with una, a Flutter UI package.',
+            description: 'Built with Una kit, a Flutter UI package.',
           ),
         ),
         ListTile(
