@@ -506,7 +506,7 @@ packages:
     description:
       path: "."
       ref: main
-      resolved-ref: db497ad6c4209b734cbe91f5b59276cc385a3ccc
+      resolved-ref: f08d8b80a07c4605bb58b0b0379ca70848fdc312
       url: "https://github.com/serverpod/una.git"
     source: git
     version: "0.1.0"
