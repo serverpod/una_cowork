@@ -1016,11 +1016,11 @@ abstract final class Seeds {
         ),
       ]),
       ListSeed('of-agenda', 'Agenda', [
-        const TaskCard(
+        TaskCard(
           id: 'o-roadmap',
-          title: '2027 roadmap session',
-          labels: ['research'],
-          members: ['me', 'jonas'],
+          title: '${today.year + 1} roadmap session',
+          labels: const ['research'],
+          members: const ['me', 'jonas'],
         ),
       ]),
     ],
