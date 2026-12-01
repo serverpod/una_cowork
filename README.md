@@ -25,7 +25,7 @@ what every other platform gets, and switches to dark mode.
 
 - **Boards** — up next for you, starred and recent boards, and every board
   of each workspace as a tile over its photograph.
-- **A board** — lists of cards on una's `Board`: drag a card within a list
+- **A board** — lists of cards on una's `UnaBoard`: drag a card within a list
   or to another (a long press on a phone), add cards and lists, rename,
   sort, move and archive lists, filter by keyword, member, label and due
   date, and change the background or visibility.
@@ -43,7 +43,7 @@ goes straight to a board.
 ## The look
 
 The package's default style (Fluid) on its own colours:
-`ColorScheme.fromSeed` with an emerald (`#0E9F6E`) and neutral greys, set
+`UnaColorScheme.fromSeed` with an emerald (`#0E9F6E`) and neutral greys, set
 in Manrope. The logo is drawn in code (`lib/widgets/logo.dart`) and the
 web icons are rendered from it
 (`UPDATE_APP_ICONS=1 flutter test test/app_icons_test.dart`).

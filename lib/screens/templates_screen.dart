@@ -17,12 +17,12 @@ class _TemplatesScreenState extends State<TemplatesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final templates = [
       for (final t in BoardTemplate.all)
         if (_category == null || t.category == _category) t,
     ];
-    return PageContainer(
+    return UnaPageContainer(
       scrollable: true,
       maxWidth: 1180,
       child: UnaColumn(
@@ -38,14 +38,14 @@ class _TemplatesScreenState extends State<TemplatesScreen> {
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             clipBehavior: Clip.none,
-            child: ChipGroup<String?>(
+            child: UnaChipGroup<String?>(
               value: _category,
               allowDeselection: true,
               onChanged: (c) => setState(() => _category = c),
               items: [
-                const ChipGroupItem(value: null, label: Text('All')),
+                const UnaChipGroupItem(value: null, label: Text('All')),
                 for (final c in BoardTemplate.categories)
-                  ChipGroupItem(value: c, label: Text(c)),
+                  UnaChipGroupItem(value: c, label: Text(c)),
               ],
             ),
           ),
@@ -82,11 +82,11 @@ class _TemplateCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final scheme = theme.colorScheme;
     final radius = theme.cardTheme.borderRadius ?? theme.radii.xl;
-    return Card(
-      style: const CardTheme(padding: EdgeInsets.zero),
+    return UnaCard(
+      style: const UnaCardTheme(padding: EdgeInsets.zero),
       onTap: () => showCreateBoard(context, template: template),
       semanticLabel: template.title,
       child: Column(
@@ -165,7 +165,7 @@ class _TemplateCard extends StatelessWidget {
                         ),
                       ),
                     ),
-                    Badge.outline(child: Text(template.category)),
+                    UnaBadge.outline(child: Text(template.category)),
                   ],
                 ),
                 const SizedBox(height: 4),
@@ -190,8 +190,8 @@ class _TemplateCard extends StatelessWidget {
                         style: theme.textTheme.caption,
                       ),
                     ),
-                    Button.secondary(
-                      size: ButtonSize.sm,
+                    UnaButton.secondary(
+                      size: UnaButtonSize.sm,
                       onPressed: () =>
                           showCreateBoard(context, template: template),
                       child: const Text('Use template'),

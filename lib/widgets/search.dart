@@ -11,22 +11,22 @@ import 'package:una_cowork/widgets/pieces.dart';
 /// Search: the command palette on a desktop (⌘K), a page of its own on a
 /// phone.
 void openSearch(BuildContext context) {
-  if (Theme.of(context).isPhone) {
+  if (UnaTheme.of(context).isPhone) {
     context.pushPage<void>((context) => const SearchScreen());
     return;
   }
   final session = context.cowork;
   final mode = themeModeProvider.of(context);
   final opener = context;
-  showCommandDialog<void>(
+  showUnaCommandDialog<void>(
     context: context,
     placeholder: const Text('Search boards, cards and commands…'),
     groups: [
-      CommandGroup(
+      UnaCommandGroup(
         heading: 'Boards',
         items: [
           for (final board in session.recent)
-            CommandItem(
+            UnaCommandItem(
               label: board.title,
               value: 'board-${board.id}',
               keywords: [board.workspace.name],
@@ -42,19 +42,19 @@ void openSearch(BuildContext context) {
             ),
         ],
       ),
-      CommandGroup(
+      UnaCommandGroup(
         heading: 'Cards',
         items: [
           for (final board in session.boards)
             for (final (list, card) in session.cardsOn(board.id))
-              CommandItem(
+              UnaCommandItem(
                 label: card.title,
                 value: 'card-${card.id}',
                 keywords: [board.title, list.title],
                 leading: const PhosphorIcon(PhosphorIconsRegular.cardholder),
                 trailing: Text(
                   board.title,
-                  style: Theme.of(context).textTheme.caption,
+                  style: UnaTheme.of(context).textTheme.caption,
                 ),
                 onSelected: () {
                   opener.openBoard(board.id);
@@ -65,11 +65,11 @@ void openSearch(BuildContext context) {
               ),
         ],
       ),
-      CommandGroup(
+      UnaCommandGroup(
         heading: 'Go to',
         items: [
           for (final d in Destination.values)
-            CommandItem(
+            UnaCommandItem(
               label: d.label,
               value: 'go-${d.name}',
               leading: PhosphorIcon(_destinationIcon(d)),
@@ -77,17 +77,17 @@ void openSearch(BuildContext context) {
             ),
         ],
       ),
-      CommandGroup(
+      UnaCommandGroup(
         heading: 'Actions',
         items: [
-          CommandItem(
+          UnaCommandItem(
             label: 'Create board',
             value: 'create',
             leading: const PhosphorIcon(PhosphorIconsRegular.plus),
             onSelected: () => showCreateBoard(opener),
           ),
-          CommandItem(
-            label: mode.value == ThemeMode.dark
+          UnaCommandItem(
+            label: mode.value == UnaThemeMode.dark
                 ? 'Switch to light mode'
                 : 'Switch to dark mode',
             value: 'theme',
@@ -129,8 +129,8 @@ class _SearchScreenState extends State<SearchScreen> {
   @override
   Widget build(BuildContext context) {
     final session = context.cowork;
-    return Scaffold(
-      appBar: const AppBar(title: Text('Search')),
+    return UnaScaffold(
+      appBar: const UnaAppBar(title: Text('Search')),
       body: ListenableBuilder(
         listenable: _query,
         builder: (context, _) {
@@ -151,22 +151,22 @@ class _SearchScreenState extends State<SearchScreen> {
             for (final p in People.all)
               if (q.isNotEmpty && hit(p.name)) p,
           ];
-          return PageContainer(
+          return UnaPageContainer(
             scrollable: true,
             child: UnaColumn(
               gap: GapSize.lg,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                SearchField(
+                UnaSearchField(
                   controller: _query,
                   placeholder: const Text('Boards, cards, people'),
                 ),
                 if (boards.isNotEmpty)
-                  ListSection(
+                  UnaListSection(
                     header: Text(q.isEmpty ? 'Recent boards' : 'Boards'),
                     children: [
                       for (final b in boards.take(q.isEmpty ? 5 : 20))
-                        ListTile(
+                        UnaListTile(
                           leading: BoardSwatch(b.background, size: 28),
                           title: Text(b.title),
                           subtitle: Text(b.workspace.name),
@@ -175,12 +175,12 @@ class _SearchScreenState extends State<SearchScreen> {
                     ],
                   ),
                 if (cards.isNotEmpty)
-                  ListSection(
+                  UnaListSection(
                     header: const Text('Cards'),
                     children: [
                       for (final (b, l, c) in cards.take(20))
-                        ListTile(
-                          leading: const IconTile(
+                        UnaListTile(
+                          leading: const UnaIconTile(
                             icon: PhosphorIcon(
                               PhosphorIconsRegular.cardholder,
                             ),
@@ -192,11 +192,11 @@ class _SearchScreenState extends State<SearchScreen> {
                     ],
                   ),
                 if (people.isNotEmpty)
-                  ListSection(
+                  UnaListSection(
                     header: const Text('People'),
                     children: [
                       for (final p in people)
-                        ListTile(
+                        UnaListTile(
                           leading: PersonAvatar(p, size: 36),
                           title: Text(p.name),
                           subtitle: Text(p.role),
@@ -209,7 +209,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     people.isEmpty)
                   Padding(
                     padding: const EdgeInsets.only(top: 40),
-                    child: Empty(
+                    child: UnaEmpty(
                       icon: const PhosphorIcon(
                         PhosphorIconsRegular.magnifyingGlass,
                       ),

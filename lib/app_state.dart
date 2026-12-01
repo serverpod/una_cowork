@@ -9,7 +9,7 @@ import 'package:una/una.dart';
 /// the full-screen pages a screen pushes too — can read them. The Settings
 /// page writes them, and so do the shell's quick switches.
 
-final themeModeProvider = Provider((_) => Signal(ThemeMode.light));
+final themeModeProvider = Provider((_) => Signal(UnaThemeMode.light));
 
 /// Whether the app draws with Liquid Glass: `auto` on iOS and macOS, as
 /// the package decides, or forced on or off — off to see on an iPhone what
@@ -36,7 +36,8 @@ void toggleThemeMode(BuildContext context) {
   themeModeProvider
       .of(context)
       .updateValue(
-        (mode) => mode == ThemeMode.light ? ThemeMode.dark : ThemeMode.light,
+        (mode) =>
+            mode == UnaThemeMode.light ? UnaThemeMode.dark : UnaThemeMode.light,
       );
 }
 

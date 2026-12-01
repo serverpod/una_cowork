@@ -21,14 +21,14 @@ the same way.
 ## The app
 
 - `main.dart` builds the themes once per (brightness, Liquid Glass) pair:
-  the default style on `ColorScheme.fromSeed(brandSeed, neutral:
+  the default style on `UnaColorScheme.fromSeed(brandSeed, neutral:
   brandNeutral)`, text in Manrope through a static `GoogleFonts` tear-off.
   On the web it disables the browser's own context menu (cards and lists
   have their own).
 - `data.dart` is all the seed content (people, labels, boards, templates,
   notices); dates are counted from `today`, so the board always reads as
-  this week. `session.dart` holds what changes: boards (`TeamBoard`, named
-  so it does not clash with una's `Board`), lists (`TeamList`), cards
+  this week. `session.dart` holds what changes: boards (`TeamBoard`, beside
+  una's `UnaBoard`), lists (`TeamList`), cards
   (immutable `TaskCard`s replaced on every change), filters, activity and
   notifications. `context.cowork` reaches it.
 - `navigation.dart`: the `Destination` enum, `openBoardProvider` (the
@@ -36,7 +36,7 @@ the same way.
   phone shell) and `openBoard`, which opens a board beside the sidebar on
   a desktop and as a page on a phone.
 - `shell.dart`: from 1024 wide, a top bar (logo, search pill, Create,
-  inbox, account) over a `SidebarScaffold` whose sidebar lists the pages
+  inbox, account) over a `UnaSidebarScaffold` whose sidebar lists the pages
   and every board; narrower, the phone's app bar and floating bottom bar.
   The scaffold lays its bars over the body; on a desktop a top-only
   `SafeArea` starts the sidebar and a board (its photograph and its bar)
@@ -44,13 +44,13 @@ the same way.
   `?board=` deep-links.
 - `screens/board_screen.dart`: the board over its photograph, a frosted
   bar (name, star, visibility, views, filters, members, share, menu) and
-  `BoardColumns`, una's `Board` themed for a photo through an `Expando`
-  cache (never `ThemeData.copyWith` in a build). A move is reported with
+  `BoardColumns`, una's `UnaBoard` themed for a photo through an `Expando`
+  cache (never `UnaThemeData.copyWith` in a build). A move is reported with
   indices into the *filtered* lists; `_onMove` turns it into "before this
   card" in the full list. On a phone a strip of list chips calls
-  `BoardController.showColumn`, and tracks the scroll to mark the list in
+  `UnaBoardController.showColumn`, and tracks the scroll to mark the list in
   view. Under 920 wide the bar's views become icons.
-- `screens/board_views.dart`: table (`DataTable`; a grouped list on a
+- `screens/board_views.dart`: table (`UnaDataTable`; a grouped list on a
   phone), calendar (a month grid; an agenda on a phone) and dashboard
   (charts).
 - `widgets/card_detail.dart`: a card, as a solid dialog on a desktop and a
@@ -60,21 +60,21 @@ the same way.
 
 - Copy theme text styles, never a bare `TextStyle(fontWeight:)`, for a
   span too: Manrope is loaded one family per weight, and only a copied
-  theme style draws the face for its weight. Inside a `ListTile` slot,
+  theme style draws the face for its weight. Inside a `UnaListTile` slot,
   copy `DefaultTextStyle.of(context).style` from a `Builder`.
-- A `Button` centres its label: in `Button(expands: true)` the label takes
+- A `UnaButton` centres its label: in `UnaButton(expands: true)` the label takes
   the rest of the row, and its `Text` needs `textAlign: TextAlign.start`
   to sit at the start.
 - Nothing is a dead end: a control with nowhere to go answers with a toast.
 - **A finger held on a board card lifts it, and does nothing else.** The
   card's quick menu is its "…" button (laid over the card, outside its
-  `Card`, whose `semanticLabel` would swallow it) and, with a mouse, a
-  right click. `ContextMenuRegion` opens on a tap on Android and iOS by
+  `UnaCard`, whose `semanticLabel` would swallow it) and, with a mouse, a
+  right click. `UnaContextMenuRegion` opens on a tap on Android and iOS by
   default (on its `tapDown`, 100 ms into a held finger), except inside a
   board item that a finger can lift; the card's region is mouse-only
   (`supportedDevices`, `tapEnabled: false`) so that holds when the board
   cannot lift it too.
-- **Photographs are `RevealImage`s**: covers, attachments and the board's
+- **Photographs are `UnaRevealImage`s**: covers, attachments and the board's
   photograph (`BoardBackdrop` puts it in a `Stack` over its swatch, which
   shows while it loads). The shell precaches the portraits, every card
   cover and every background photo when it first builds, so a board that

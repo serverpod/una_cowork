@@ -197,7 +197,7 @@ void main() {
 
     final comment = find.ancestor(
       of: find.text('Write a comment…'),
-      matching: find.byType(TextField),
+      matching: find.byType(UnaTextField),
     );
     await tester.ensureVisible(comment);
     await tester.enterText(

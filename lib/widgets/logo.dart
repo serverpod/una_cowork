@@ -16,12 +16,12 @@ class CoworkLogo extends StatelessWidget {
   // A brand asset: off the theme's scales on purpose.
   static const _gap = 10.0;
 
-  static double _tile(ThemeData theme) =>
+  static double _tile(UnaThemeData theme) =>
       theme.formFactor == FormFactor.mobile ? 30 : 32;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final scheme = theme.colorScheme;
     final tile = _tile(theme);
     final style = theme.textTheme.large.copyWith(
