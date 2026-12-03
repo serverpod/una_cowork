@@ -25,7 +25,6 @@ Future<void> showCreateBoard(
       context: context,
       builder: (context) => UnaSheet(
         title: title,
-        detents: const [UnaSheetDetent.fraction(.92)],
         child: form,
       ),
     );

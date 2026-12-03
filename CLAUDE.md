@@ -66,6 +66,11 @@ the same way.
   the rest of the row, and its `Text` needs `textAlign: TextAlign.start`
   to sit at the start.
 - Nothing is a dead end: a control with nowhere to go answers with a toast.
+- **A sheet is as tall as what it holds**: no `detents` unless it has a
+  reason to stand at a size of its own. Create board's had
+  `UnaSheetDetent.fraction(.92)` and left an empty stretch under the form
+  on a tall phone (`interactions_test.dart`). A card's sheet keeps its
+  94 %: it is a page of reading, tall whatever the card holds.
 - **A finger held on a board card lifts it, and does nothing else.** The
   card's quick menu is its "…" button (laid over the card, outside its
   `UnaCard`, whose `semanticLabel` would swallow it) and, with a mouse, a

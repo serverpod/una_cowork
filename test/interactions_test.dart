@@ -228,6 +228,21 @@ void main() {
     );
   });
 
+  testWidgets("on a phone Create board's sheet is as tall as its form", (
+    tester,
+  ) async {
+    for (final size in [phoneSize, const Size(430, 932)]) {
+      await pumpApp(tester, size: size);
+      showCreateBoard(appContext(tester));
+      await settle(tester, frames: 20);
+      // The form's last line stands on the sheet's lower edge, with no
+      // empty stretch under it on a tall phone.
+      final caption = tester.getRect(find.textContaining('can be seen by'));
+      expect(caption.bottom, greaterThan(size.height - 40), reason: '$size');
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
+  });
+
   testWidgets('a template becomes a board and opens', (tester) async {
     await pumpApp(tester);
     // From inside the shell, as the templates page opens it.
