@@ -96,12 +96,12 @@ class _CreateBoardState extends State<_CreateBoard> {
   Widget build(BuildContext context) {
     final theme = UnaTheme.of(context);
     final scheme = theme.colorScheme;
+    final labelStyle = theme.textTheme.small.copyWith(
+      fontWeight: FontWeight.w600,
+    );
     Widget label(String text) => Padding(
       padding: const EdgeInsets.only(bottom: 6),
-      child: Text(
-        text,
-        style: theme.textTheme.small.copyWith(fontWeight: FontWeight.w600),
-      ),
+      child: Text(text, style: labelStyle),
     );
     Widget swatch(BoardBackground bg) {
       final selected = bg == _background;
@@ -181,17 +181,20 @@ class _CreateBoardState extends State<_CreateBoard> {
             ),
           ],
         ),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            label('Board title'),
-            UnaTextField(
-              controller: _title,
-              autofocus: !theme.isPhone,
-              placeholder: const Text('e.g. Q1 roadmap'),
-              onSubmitted: (_) => _create(),
-            ),
-          ],
+        // The label is the field's own: brought into view with it over
+        // the keyboard, and read as its name.
+        InputDecorator(
+          label: const Text('Board title'),
+          decoration: UnaDecoration(
+            labelStyle: labelStyle,
+            labelPadding: const EdgeInsets.only(bottom: 6),
+          ),
+          child: UnaTextField(
+            controller: _title,
+            autofocus: !theme.isPhone,
+            placeholder: const Text('e.g. Q1 roadmap'),
+            onSubmitted: (_) => _create(),
+          ),
         ),
         Row(
           children: [

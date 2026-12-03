@@ -74,6 +74,13 @@ the same way.
   board item that a finger can lift; the card's region is mouse-only
   (`supportedDevices`, `tapEnabled: false`) so that holds when the board
   cannot lift it too.
+- **The keyboard is una's job; a screen only has to scroll** (una's
+  keyboard guide). A phone's board is a page with no scaffold, so
+  `BoardScreen` puts its bar and lists in a `KeyboardAvoider` over the
+  photograph, which stays put. What a popover holds scrolls (the filter
+  panel): over the keyboard a popover is only as tall as what is left. A
+  field's label is its `InputDecorator`'s (Create board's title), not a
+  `Text` above it. Nothing reads `MediaQuery.viewInsets`.
 - **Photographs are `UnaRevealImage`s**: covers, attachments and the board's
   photograph (`BoardBackdrop` puts it in a `Stack` over its swatch, which
   shows while it loads). The shell precaches the portraits, every card
@@ -94,6 +101,14 @@ the same way.
   phone's board page, the inbox, starring a board and ⌘K; and for a card on a board, that
   only a held finger lifts it and that its menu opens from the "…" button
   (also under a held finger) and from a right click.
+- `test/keyboard_test.dart` gives a phone (390 × 844) a keyboard and
+  types in every text field of every screen that has one: "Add a card",
+  the filters' popover, the rename, add-list, share and invite dialogs, a
+  card's sheet (title, description, checklist item, comment), Create
+  board, the members' filter and the search page. Each field has to end
+  above the keys with nothing overflowing (`expectFieldsClearTheKeyboard`,
+  from una's keyboard guide). A new screen with a text field gets a test
+  there.
 - `test/app_icons_test.dart` paints the logo mark;
   `UPDATE_APP_ICONS=1` writes the web icons from it.
 - A test that opens something "from the shell" uses a context *below*

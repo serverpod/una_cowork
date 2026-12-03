@@ -147,7 +147,12 @@ class _BoardScreenState extends State<BoardScreen> {
                   ),
                 ),
               ),
-              content,
+              // A phone's board is a page with no scaffold: the photograph
+              // stays where it is under the keyboard, and the bar and the
+              // lists end where the keys begin, so "Add a card" stands on
+              // them. Beside a desktop's sidebar the scaffold has made the
+              // room already, and this changes nothing.
+              KeyboardAvoider(child: content),
             ],
           ),
         );
@@ -698,111 +703,119 @@ class _FilterPanelState extends State<FilterPanel> {
             ),
           ),
         );
+        // It scrolls: over a phone's keyboard the popover is shorter than
+        // its filters.
         return SizedBox(
           width: 300,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      'Filter cards',
-                      style: theme.textTheme.small.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                  if (!filter.isEmpty)
-                    UnaButton.ghost(
-                      size: UnaButtonSize.sm,
-                      onPressed: () {
-                        _query.clear();
-                        set(const CardFilter());
-                      },
-                      child: const Text('Clear all'),
-                    ),
-                ],
-              ),
-              const Gap.sm(),
-              UnaTextField(
-                controller: _query,
-                placeholder: const Text('Search card titles'),
-                onChanged: (q) => set(filter.copyWith(query: q)),
-              ),
-              heading('Members'),
-              for (final id in widget.board.members.take(6))
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 3),
-                  child: UnaCheckbox(
-                    value: filter.members.contains(id),
-                    onChanged: (on) => set(
-                      filter.copyWith(
-                        members: on
-                            ? {...filter.members, id}
-                            : ({...filter.members}..remove(id)),
-                      ),
-                    ),
-                    label: Row(
-                      children: [
-                        PersonAvatar(People.byId(id), size: 22),
-                        const Gap.sm(),
-                        Text(
-                          id == 'me'
-                              ? 'Cards assigned to me'
-                              : People.byId(id).name,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'Filter cards',
+                        style: theme.textTheme.small.copyWith(
+                          fontWeight: FontWeight.w700,
                         ),
-                      ],
+                      ),
                     ),
-                  ),
+                    if (!filter.isEmpty)
+                      UnaButton.ghost(
+                        size: UnaButtonSize.sm,
+                        onPressed: () {
+                          _query.clear();
+                          set(const CardFilter());
+                        },
+                        child: const Text('Clear all'),
+                      ),
+                  ],
                 ),
-              heading('Labels'),
-              Wrap(
-                spacing: 6,
-                runSpacing: 6,
-                children: [
-                  for (final label in Labels.all)
-                    UnaToggle(
-                      variant: UnaToggleVariant.outline,
-                      value: filter.labels.contains(label.id),
+                const Gap.sm(),
+                UnaTextField(
+                  controller: _query,
+                  placeholder: const Text('Search card titles'),
+                  onChanged: (q) => set(filter.copyWith(query: q)),
+                ),
+                heading('Members'),
+                for (final id in widget.board.members.take(6))
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 3),
+                    child: UnaCheckbox(
+                      value: filter.members.contains(id),
                       onChanged: (on) => set(
                         filter.copyWith(
-                          labels: on
-                              ? {...filter.labels, label.id}
-                              : ({...filter.labels}..remove(label.id)),
+                          members: on
+                              ? {...filter.members, id}
+                              : ({...filter.members}..remove(id)),
                         ),
                       ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
+                      label: Row(
                         children: [
-                          Container(
-                            width: 8,
-                            height: 8,
-                            decoration: BoxDecoration(
-                              color: label.color,
-                              shape: BoxShape.circle,
+                          PersonAvatar(People.byId(id), size: 22),
+                          const Gap.sm(),
+                          Flexible(
+                            child: Text(
+                              id == 'me'
+                                  ? 'Cards assigned to me'
+                                  : People.byId(id).name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                          const SizedBox(width: 6),
-                          Text(label.name),
                         ],
                       ),
                     ),
-                ],
-              ),
-              heading('Due date'),
-              for (final due in DueFilter.values)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 3),
-                  child: UnaCheckbox(
-                    value: filter.due == due,
-                    onChanged: (on) =>
-                        set(filter.copyWith(due: () => on ? due : null)),
-                    label: Text(due.label),
                   ),
+                heading('Labels'),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    for (final label in Labels.all)
+                      UnaToggle(
+                        variant: UnaToggleVariant.outline,
+                        value: filter.labels.contains(label.id),
+                        onChanged: (on) => set(
+                          filter.copyWith(
+                            labels: on
+                                ? {...filter.labels, label.id}
+                                : ({...filter.labels}..remove(label.id)),
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              width: 8,
+                              height: 8,
+                              decoration: BoxDecoration(
+                                color: label.color,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            Text(label.name),
+                          ],
+                        ),
+                      ),
+                  ],
                 ),
-            ],
+                heading('Due date'),
+                for (final due in DueFilter.values)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 3),
+                    child: UnaCheckbox(
+                      value: filter.due == due,
+                      onChanged: (on) =>
+                          set(filter.copyWith(due: () => on ? due : null)),
+                      label: Text(due.label),
+                    ),
+                  ),
+              ],
+            ),
           ),
         );
       },
