@@ -506,10 +506,10 @@ packages:
     description:
       path: "."
       ref: main
-      resolved-ref: a24729d562137baf7d2a8ce5591c4c96543c7d81
+      resolved-ref: bed1b37fa6c4787528c1e01f41cb86597a80a66f
       url: "https://github.com/serverpod/una.git"
     source: git
-    version: "0.1.0"
+    version: "0.1.2"
   vector_math:
     dependency: transitive
     description:
