@@ -49,7 +49,7 @@ abstract final class People {
     id: 'me',
     name: 'Alex Lindgren',
     role: 'Product lead',
-    photo: 'assets/images/avatar_me.jpg',
+    photo: 'assets/images/avatar_me.webp',
     email: 'alex@fernhill.studio',
     online: true,
   );
@@ -57,7 +57,7 @@ abstract final class People {
     id: 'maya',
     name: 'Maya Brooks',
     role: 'Product designer',
-    photo: 'assets/images/avatar_maya.jpg',
+    photo: 'assets/images/avatar_maya.webp',
     email: 'maya@fernhill.studio',
     online: true,
   );
@@ -65,14 +65,14 @@ abstract final class People {
     id: 'jonas',
     name: 'Jonas Falk',
     role: 'Engineering manager',
-    photo: 'assets/images/avatar_jonas.jpg',
+    photo: 'assets/images/avatar_jonas.webp',
     email: 'jonas@fernhill.studio',
   );
   static const ines = Person(
     id: 'ines',
     name: 'Inès Duval',
     role: 'Marketing lead',
-    photo: 'assets/images/avatar_ines.jpg',
+    photo: 'assets/images/avatar_ines.webp',
     email: 'ines@fernhill.studio',
     online: true,
   );
@@ -80,14 +80,14 @@ abstract final class People {
     id: 'oliver',
     name: 'Oliver Grant',
     role: 'Mobile engineer',
-    photo: 'assets/images/avatar_oliver.jpg',
+    photo: 'assets/images/avatar_oliver.webp',
     email: 'oliver@fernhill.studio',
   );
   static const ruth = Person(
     id: 'ruth',
     name: 'Ruth Okafor',
     role: 'Content strategist',
-    photo: 'assets/images/avatar_ruth.jpg',
+    photo: 'assets/images/avatar_ruth.webp',
     email: 'ruth@fernhill.studio',
     online: true,
   );
@@ -95,28 +95,28 @@ abstract final class People {
     id: 'samir',
     name: 'Samir Nouri',
     role: 'Backend engineer',
-    photo: 'assets/images/avatar_samir.jpg',
+    photo: 'assets/images/avatar_samir.webp',
     email: 'samir@fernhill.studio',
   );
   static const mei = Person(
     id: 'mei',
     name: 'Mei Lin',
     role: 'QA engineer',
-    photo: 'assets/images/avatar_mei.jpg',
+    photo: 'assets/images/avatar_mei.webp',
     email: 'mei@fernhill.studio',
   );
   static const noah = Person(
     id: 'noah',
     name: 'Noah Adeyemi',
     role: 'Data analyst',
-    photo: 'assets/images/avatar_noah.jpg',
+    photo: 'assets/images/avatar_noah.webp',
     email: 'noah@fernhill.studio',
   );
   static const hana = Person(
     id: 'hana',
     name: 'Hana Ito',
     role: 'People & ops',
-    photo: 'assets/images/avatar_hana.jpg',
+    photo: 'assets/images/avatar_hana.webp',
     email: 'hana@fernhill.studio',
     online: true,
   );
@@ -124,7 +124,7 @@ abstract final class People {
     id: 'zara',
     name: 'Zara Khan',
     role: 'Freelance illustrator',
-    photo: 'assets/images/avatar_zara.jpg',
+    photo: 'assets/images/avatar_zara.webp',
     email: 'zara@studiokhan.art',
   );
 
@@ -339,39 +339,39 @@ class BoardBackground {
   Color get swatch => tint ?? colors.first;
 
   static const lake = BoardBackground.photo(
-    'assets/images/bg_lake.jpg',
+    'assets/images/bg_lake.webp',
     tint: Color(0xFF1F6F6B),
   );
   static const peaks = BoardBackground.photo(
-    'assets/images/bg_peaks.jpg',
+    'assets/images/bg_peaks.webp',
     tint: Color(0xFF3B82C4),
   );
   static const violet = BoardBackground.photo(
-    'assets/images/bg_violet.jpg',
+    'assets/images/bg_violet.webp',
     tint: Color(0xFF5B3BD6),
   );
   static const waves = BoardBackground.photo(
-    'assets/images/bg_waves.jpg',
+    'assets/images/bg_waves.webp',
     tint: Color(0xFF0F766E),
   );
   static const sunburst = BoardBackground.photo(
-    'assets/images/bg_sunburst.jpg',
+    'assets/images/bg_sunburst.webp',
     tint: Color(0xFF0EA5E9),
   );
   static const steel = BoardBackground.photo(
-    'assets/images/bg_steel.jpg',
+    'assets/images/bg_steel.webp',
     tint: Color(0xFF64748B),
   );
   static const dunes = BoardBackground.photo(
-    'assets/images/bg_dunes.jpg',
+    'assets/images/bg_dunes.webp',
     tint: Color(0xFFC2884F),
   );
   static const fog = BoardBackground.photo(
-    'assets/images/bg_fog.jpg',
+    'assets/images/bg_fog.webp',
     tint: Color(0xFF4B6B57),
   );
   static const coast = BoardBackground.photo(
-    'assets/images/bg_coast.jpg',
+    'assets/images/bg_coast.webp',
     tint: Color(0xFF0C5973),
   );
 
@@ -556,7 +556,7 @@ abstract final class Seeds {
         TaskCard(
           id: 'c-onboarding',
           title: 'Onboarding: from six screens to two',
-          cover: 'assets/images/cover_wireframes.jpg',
+          cover: 'assets/images/cover_wireframes.webp',
           labels: const ['design', 'urgent'],
           members: const ['maya', 'me'],
           due: _in(1),
@@ -580,10 +580,10 @@ abstract final class Seeds {
               size: 'Figma file',
             ),
             Attachment(
-              'Wireframes.jpg',
+              'Wireframes.webp',
               AttachmentKind.image,
               size: '1.2 MB',
-              image: 'assets/images/cover_wireframes.jpg',
+              image: 'assets/images/cover_wireframes.webp',
             ),
             Attachment(
               'Drop-off funnel.pdf',
@@ -653,7 +653,7 @@ abstract final class Seeds {
         TaskCard(
           id: 'c-design-system',
           title: 'Move every screen to the new design system',
-          cover: 'assets/images/cover_desk.jpg',
+          cover: 'assets/images/cover_desk.webp',
           labels: const ['design', 'engineering'],
           members: const ['maya', 'oliver', 'jonas'],
           start: _in(-6),
@@ -714,7 +714,7 @@ abstract final class Seeds {
         TaskCard(
           id: 'c-dark',
           title: 'Dark mode polish',
-          cover: 'assets/images/cover_flow.jpg',
+          cover: 'assets/images/cover_flow.webp',
           labels: const ['design'],
           members: const ['maya'],
           due: _in(0),
@@ -739,7 +739,7 @@ abstract final class Seeds {
         TaskCard(
           id: 'c-interviews',
           title: 'Twelve user interviews',
-          cover: 'assets/images/cover_meeting.jpg',
+          cover: 'assets/images/cover_meeting.webp',
           labels: const ['research'],
           members: const ['maya', 'noah'],
           due: _in(-8),
@@ -783,7 +783,7 @@ abstract final class Seeds {
         TaskCard(
           id: 'w-home',
           title: 'Home page hero and three stories',
-          cover: 'assets/images/cover_sticky.jpg',
+          cover: 'assets/images/cover_sticky.webp',
           labels: const ['design'],
           members: const ['maya'],
           due: _in(2),
@@ -861,7 +861,7 @@ abstract final class Seeds {
         TaskCard(
           id: 'm-case',
           title: 'Case study: Brightline Coffee',
-          cover: 'assets/images/cover_cafe.jpg',
+          cover: 'assets/images/cover_cafe.webp',
           labels: const ['content', 'marketing'],
           members: const ['ruth', 'ines'],
           due: _in(5),
@@ -1008,7 +1008,7 @@ abstract final class Seeds {
         TaskCard(
           id: 'o-house',
           title: 'The house in Sintra',
-          cover: 'assets/images/cover_jars.jpg',
+          cover: 'assets/images/cover_jars.webp',
           labels: const ['ops'],
           members: const ['hana'],
           due: _in(-12),

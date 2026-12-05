@@ -1229,13 +1229,13 @@ class _CoverMenuState extends State<_CoverMenu> {
   }
 
   static const _covers = [
-    'assets/images/cover_wireframes.jpg',
-    'assets/images/cover_sticky.jpg',
-    'assets/images/cover_desk.jpg',
-    'assets/images/cover_meeting.jpg',
-    'assets/images/cover_flow.jpg',
-    'assets/images/cover_cafe.jpg',
-    'assets/images/cover_jars.jpg',
+    'assets/images/cover_wireframes.webp',
+    'assets/images/cover_sticky.webp',
+    'assets/images/cover_desk.webp',
+    'assets/images/cover_meeting.webp',
+    'assets/images/cover_flow.webp',
+    'assets/images/cover_cafe.webp',
+    'assets/images/cover_jars.webp',
   ];
 
   @override
